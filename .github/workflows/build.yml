@@ -27,6 +27,19 @@ jobs:
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore $PWD/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
           mkdir -p ~/.config/godot
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$PWD/debug.keystore" > ~/.config/godot/editor_settings-4.4.tres
+      - name: Check
+        run: |
+          set +e
+          echo "--- templates ---"
+          ls ~/.local/share/godot/export_templates/4.4.1.stable | head -30
+          echo "--- sdk ---"
+          ls $ANDROID_HOME
+          ls $ANDROID_HOME/cmdline-tools
+          ls $ANDROID_HOME/build-tools
+          echo "--- settings ---"
+          cat ~/.config/godot/editor_settings-4.4.tres
+          ls -la $PWD/debug.keystore
+          exit 0
       - name: Export
         run: |
           rm -f export_presets.cfg
