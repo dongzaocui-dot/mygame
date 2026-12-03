@@ -14,7 +14,10 @@ jobs:
           cp -r /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
           mkdir -p ~/.config/godot
-          echo 'export/android/android_sdk_path = "/usr/lib/android-sdk"' > ~/.config/godot/editor_settings-4.tres
+          JAVA_DIR=$(dirname $(dirname $(readlink -f $(which javac))))
+          echo "Java path: $JAVA_DIR"
+          echo "export/android/android_sdk_path = \"/usr/lib/android-sdk\"" > ~/.config/godot/editor_settings-4.tres
+          echo "export/android/java_sdk_path = \"$JAVA_DIR\"" >> ~/.config/godot/editor_settings-4.tres
       - name: Export
         run: |
           mkdir -p build
