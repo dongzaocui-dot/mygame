@@ -62,3 +62,15 @@ func _draw():
 	draw_string(f, Vector2(20, 40), "Score: %d" % score)
 	if not alive:
 		draw_string(f, Vector2(s.x / 2 - 150, s.y / 2), "Game Over - tap to restart")
+func _ready():
+	# 开启全局发光特效
+	var env = WorldEnvironment.new()
+	var environment = Environment.new()
+	environment.background_mode = Environment.BG_CANVAS
+	environment.glow_enabled = true
+	environment.glow_intensity = 1.5 # 发光强度
+	env.environment = environment
+	add_child(env)
+	
+	# 顺手把背景改成深邃的深蓝色
+	RenderingServer.set_default_clear_color(Color(0.05, 0.05, 0.1))
